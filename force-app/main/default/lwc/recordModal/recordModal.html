@@ -1,0 +1,56 @@
+<template>
+  <template if:true={visible}>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-modal__title">{title} -- WOW</h2>
+        </header>
+
+        <div class="slds-modal__content slds-p-around_medium">
+             ---{isEdit}------------
+          <!-- Edit mode: lightning-record-form -->
+          <template if:true={isEdit}>
+            <lightning-record-form
+              record-id={recordId}
+              object-api-name={objectApiName}
+              layout-type="Full"
+              mode="edit"
+              onsuccess={handleRecordFormSuccess}
+              oncancel={handleCancel}
+              onerror={handleRecordFormError}>
+            </lightning-record-form>
+          </template>
+
+          <!-- New mode: custom lightning-inputs -->
+          <template if:false={isEdit}>
+            <template for:each={fieldData} for:item="field">
+              <lightning-input
+                key={field.name}
+                label={field.name}
+                value={field.value}
+                data-field={field.name}
+                onchange={handleInputChange}
+               >
+              </lightning-input>
+            </template>
+            
+             <template if:true={fieldData.AccountId}>
+                            <input type="hidden" name="AccountId" value={fieldData.AccountId} />
+                        </template>
+          </template>
+        </div>
+
+        <!-- Footer only for New mode (lightning-record-form has its own footer) -->
+         ---{isEdit}----
+        <template if:false={isEdit}>
+          <footer class="slds-modal__footer">
+            <lightning-button variant="neutral" label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+          </footer>
+        </template>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+</template>

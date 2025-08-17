@@ -1,0 +1,124 @@
+<template>
+    <lightning-card title="Accounts and Contacts">
+        <lightning-button class="button-primary new-account-button" variant="brand" label="New Account" onclick={openNewAccountForm}>
+        </lightning-button>
+
+        <!-- Account Accordion List -->
+        <template if:true={accounts}>
+            <lightning-accordion allow-multiple-sections-open>
+                <template for:each={accounts} for:item="acc">
+                    <lightning-accordion-section key={acc.Id} name={acc.Id} label={acc.Name}>
+                        <p><strong>Industry:</strong> {acc.Industry}</p>
+                        <p><strong>Phone:</strong> {acc.Phone}</p>
+
+                        <lightning-button-group class="button-group">
+                            <lightning-button variant="brand" label="Edit Account" onclick={handleEdit}
+                                data-id={acc.Id}></lightning-button>
+                            <lightning-button variant="success" label="New Contact" onclick={handleNewContact}
+                                data-id={acc.Id}></lightning-button>
+                            <lightning-button variant="destructive" label="Delete Account" onclick={handleDelete}
+                                data-id={acc.Id}></lightning-button>
+                        </lightning-button-group>
+                        <h1>Related Conatct List</h1>
+                        <!-- Nested Contact Accordion -->
+                        <c-contact-accordion account-id={acc.Id}></c-contact-accordion>
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+        </template>
+
+        <!-- MODAL: New Account -->
+        <template if:true={showNewAccountForm}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">New Account</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-record-form object-api-name="Account" fields={accountFields}
+                            onsuccess={handleCreateSuccess} oncancel={handleCreateCancel} mode="edit">
+                        </lightning-record-form>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral" label="Cancel"
+                            onclick={handleCreateCancel}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- MODAL: Edit Account -->
+        <template if:true={showEditAccountForm}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">Edit Account</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-record-form record-id={editingId} object-api-name="Account" fields={accountFields}
+                            mode="edit" onsuccess={handleEditSuccess} oncancel={handleEditCancel}>
+                        </lightning-record-form>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral" label="Cancel"
+                            onclick={handleEditCancel}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- MODAL: New Contact -->
+        <template if:true={showNewContactForm}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">New Contact</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+
+                        <!-- Read-only Account Name display -->
+                        <div class="slds-text-body_regular slds-p-bottom_small">
+                            <strong>Account:</strong> {selectedAccountId}
+                        </div>
+
+                        <!-- Contact Form -->
+                        <lightning-record-edit-form object-api-name="Contact" onsuccess={handleNewContactSuccess}
+                            oncancel={handleNewContactCancel}>
+                            <!-- Dynamically render fields from contactFields array -->
+                            <template for:each={contactFields} for:item="field">
+                                <lightning-input-field key={field} field-name={field}></lightning-input-field>
+                            </template>
+
+                            <!-- Hidden AccountId input, bound to selectedAccountId -->
+                            <lightning-input-field field-name="AccountId" value={selectedAccountId}
+                                class="slds-hide"></lightning-input-field>
+
+                            <!-- Action buttons -->
+                            <div class="slds-modal__footer">
+                                <lightning-button variant="neutral" label="Cancel"
+                                    onclick={handleNewContactCancel}></lightning-button>
+                                <lightning-button variant="brand" type="submit" label="Save" onclick={handleNewContactCancel}></lightning-button>
+                            </div>
+                            <c-contact-accordion account-id={selectedAccountId}></c-contact-accordion>
+                        </lightning-record-edit-form>
+
+
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral" label="Cancel"
+                            onclick={handleNewContactCancel}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+
+
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+</template>

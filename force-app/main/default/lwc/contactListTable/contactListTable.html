@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Selected Contacts">
+        <template if:true={contacts}>
+            <lightning-datatable key-field="Id" data={contacts} columns={columns}
+                onrowselection={handleRowSelection}></lightning-datatable>
+        </template>
+
+        <template if:false={contacts}>
+            <p class="slds-p-around_medium">No contacts selected.</p>
+        </template>
+    </lightning-card>
+</template>

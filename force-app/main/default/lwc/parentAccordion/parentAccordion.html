@@ -1,0 +1,103 @@
+<template>
+    <lightning-card title="Accounts and Contacts">
+        
+        <!-- New Account Button -->
+        <lightning-button 
+            class="button-primary new-account-button" 
+            variant="brand" 
+            label="New Account"
+            onclick={openNewAccountForm}>
+        </lightning-button>
+
+        <div class="slds-m-around_medium">
+            <template for:each={accounts} for:item="account">
+                <div key={account.Id} class="slds-card slds-m-bottom_small">
+
+                    <!-- Header -->
+                    <div class="slds-grid slds-grid_align-spread slds-p-horizontal_small slds-p-vertical_x-small slds-theme_shade slds-theme_alert-texture">
+                        <div>
+                            <strong>{account.Name}</strong>
+                        </div>
+                        <div>
+                            <lightning-button 
+                                variant="brand"  
+                                label="Edit" 
+                                title="Edit" 
+                                data-id={account.Id}
+                                onclick={handleEditAccount}>
+                            </lightning-button>
+                            <lightning-button 
+                                variant="destructive" 
+                                label="Delete" 
+                                title="Delete" 
+                                data-id={account.Id}
+                                onclick={handleDeleteAccount}>
+                            </lightning-button>
+                        </div>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="slds-grid slds-p-around_small">
+                        
+                        <!-- Left Column -->
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <p><strong>Industry:</strong> {account.Industry}</p>
+                            <p><strong>Phone:</strong> {account.Phone}</p>
+                            <p><strong>Website:</strong> {account.Website}</p>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                            <div class="contact-section">
+                                <lightning-button 
+                                    label="New Contact" 
+                                    onclick={handleNewContact}
+                                    data-id={account.Id}>
+                                </lightning-button>
+
+                                <template if:true={account.Contacts}>
+                                    <c-contact-list 
+                                        contacts={account.Contacts}
+                                        account-id={account.Id}
+                                        account-name={account.Name}>
+                                    </c-contact-list>
+                                </template>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Flow Display -->
+        <template if:true={isFlowOpen}>
+            <section class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <lightning-flow 
+                        flow-api-name={flowApiName}
+                        flow-input-variables={flowInputVariables}
+                        onstatuschange={handleFlowStatusChange}>
+                    </lightning-flow>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+    </lightning-card>
+
+    <!-- Modal for New / Edit Contact -->
+    <template if:true={modalVisible}>
+        <c-record-modal
+            visible={modalVisible}
+            title={modalTitle}
+            object-api-name={modalObject}
+            record-id={modalRecordId}
+            fields={modalFields}
+            prefill-account-id={prefillAccountId}
+            onclose={handleModalClose}
+            onrefresh={refreshData}>
+        </c-record-modal>
+    </template>
+</template>

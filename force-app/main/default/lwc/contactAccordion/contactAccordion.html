@@ -1,0 +1,47 @@
+<!-- Contact Accordion -->
+<template>
+    <template if:true={contacts}>
+        <lightning-accordion allow-multiple-sections-open>
+            <template for:each={contacts} for:item="con">
+                <lightning-accordion-section key={con.Id} name={con.Id} label={con.Name}>
+                    <p><strong>Email:</strong> {con.Email}</p>
+                    <p><strong>Phone:</strong> {con.Phone}</p>
+
+                    <lightning-button-group>
+                        <lightning-button variant="brand" label="Edit" data-id={con.Id} onclick={handleEdit}></lightning-button>
+                        <lightning-button variant="destructive" label="Delete" data-id={con.Id} onclick={handleDelete}></lightning-button>
+                    </lightning-button-group>
+                </lightning-accordion-section>
+            </template>
+        </lightning-accordion>
+    </template>
+
+    <!-- MODAL: Edit Contact -->
+    <template if:true={showEditModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title">Edit Contact</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-record-form
+                        record-id={editingId}
+                        object-api-name="Contact"
+                        layout-type="Full"
+                        mode="edit"
+                        onsuccess={handleEditSuccess}
+                        oncancel={closeEditModal}>
+                    </lightning-record-form>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeEditModal}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={error}>
+        <p class="slds-text-color_error">{error}</p>
+    </template>
+</template>

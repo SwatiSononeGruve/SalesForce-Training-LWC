@@ -1,0 +1,73 @@
+<template>
+    <lightning-card title="Forecast Tracker" icon-name="standard:opportunity">
+        <div class="slds-p-around_medium">
+            <!-- Filters -->
+            <lightning-combobox
+                name="quarter"
+                label="Select Quarter"
+                value={selectedQuarter}
+                placeholder="Select Quarter"
+                options={quarterOptions}
+                onchange={handleQuarterChange}>
+            </lightning-combobox>
+
+            <lightning-input
+                type="number"
+                label="Year"
+                value={selectedYear}
+                onchange={handleYearChange}>
+            </lightning-input>
+
+            <lightning-input 
+                type="checkbox" 
+                label="Use Fiscal Year" 
+                checked={useFiscal} 
+                onchange={handleFiscalChange}>
+            </lightning-input>
+
+            <lightning-button 
+                variant="brand" 
+                label="Get Forecast" 
+                onclick={loadForecast}
+                class="slds-m-top_small">
+            </lightning-button>
+        </div>
+
+        <template if:true={forecastData}>
+            <!-- Summary -->
+            <div class="slds-grid slds-wrap slds-m-around_medium">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-card>
+                        <div class="slds-p-around_small">
+                            <p><strong>Calendar Quarter:</strong> {forecastData.calendarQuarter}</p>
+                            <p><strong>Fiscal Quarter:</strong> {forecastData.fiscalQuarter}</p>
+                            <p><strong>Fiscal Year:</strong> {forecastData.fiscalYear}</p>
+                        </div>
+                    </lightning-card>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-card>
+                        <div class="slds-p-around_small">
+                            <p><strong>Total Expected Revenue:</strong> {forecastData.totalExpected}</p>
+                            <p><strong>Total Actual Revenue:</strong> {forecastData.totalActual}</p>
+                        </div>
+                    </lightning-card>
+                </div>
+            </div>
+
+            <!-- Datatable -->
+            <lightning-datatable
+                key-field="bucketName"
+                data={forecastData.buckets}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+
+        <template if:true={error}>
+            <div class="slds-text-color_error slds-p-around_small">
+                {error}
+            </div>
+        </template>
+    </lightning-card>
+</template>

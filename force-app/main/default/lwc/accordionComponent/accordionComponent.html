@@ -1,0 +1,67 @@
+<template>
+    <template if:true={accounts}>
+        <ul class="slds-accordion">
+            <template for:each={accounts} for:item="account">
+                <li key={account.Id} class="slds-accordion__list-item">
+                    <section class="slds-accordion__section">
+                        <div class="slds-accordion__summary">
+                            <h2 class="slds-accordion__summary-heading">
+                                <button class="slds-button slds-button_reset slds-accordion__summary-action"
+                                        aria-controls={account.Id}
+                                        aria-expanded="false"
+                                        title={account.Name}
+                                        data-id={account.Id}
+                                        onclick={toggleAccordion}>
+                                    <lightning-icon icon-name="utility:switch"
+                                                    alternative-text="Toggle"
+                                                    size="x-small"
+                                                    class="slds-accordion__summary-action-icon slds-button__icon slds-button__icon_left">
+                                    </lightning-icon>
+                                    <span class="slds-accordion__summary-content">{account.Name}</span>
+                                </button>
+                            </h2>
+                        </div>
+
+                        <div class="slds-accordion__content" id={account.Id} hidden>
+                            <p><strong>Industry:</strong> {account.Industry}</p>
+                            <p><strong>Phone:</strong> {account.Phone}</p>
+
+                            <template if:true={account.loading}>
+                                <p>Loading contacts...</p>
+                            </template>
+
+                            <template if:true={account.contact}>
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-top_small">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Name</th>
+                                            <th scope="col">Email</th>
+                                            <th scope="col">Phone</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={account.contacts} for:item="contact">
+                                            <tr key={contact.Id}>
+                                                <td>{contact.Name}</td>
+                                                <td>{contact.Email}</td>
+                                                <td>{contact.Phone}</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </template>
+
+                            <template if:true={account.error}>
+                                <p class="slds-text-color_error">Error: {account.error}</p>
+                            </template>
+                        </div>
+                    </section>
+                </li>
+            </template>
+        </ul>
+    </template>
+
+    <template if:true={error}>
+        <p class="slds-text-color_error">Error loading accounts: {error.message}</p>
+    </template>
+</template>

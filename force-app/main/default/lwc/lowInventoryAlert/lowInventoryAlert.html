@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Low Inventory Alerts" icon-name="utility:warning">
+        <template if:true={lowStockProducts.length}>
+            <ul class="low-stock-list">
+                <template for:each={lowStockProducts} for:item="product">
+                    <li key={product.Id} class="low-stock-item">
+                        <span class="product-name">{product.Name}</span>
+                        <span class="stock-count">Stock: {product.Stock__c}</span>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template if:true={isEmpty}>
+            <p class="empty-message">✅ All stocks are sufficient 🎉</p>
+        </template>
+    </lightning-card>
+</template>

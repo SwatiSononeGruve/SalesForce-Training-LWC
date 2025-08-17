@@ -1,0 +1,126 @@
+/* Header "New Account" button spacing */
+.button-primary {
+    margin: 1rem 0;
+    margin-left: 12px;
+}
+
+/* Group buttons beside each accordion */
+.button-group {
+    display: flex;
+    gap: 0.75rem; /* space between buttons */
+    margin-top: 1rem;
+    flex-wrap: wrap; /* handles smaller screens */
+}
+
+/* Improve individual button appearance */
+lightning-button {
+    --slds-c-button-brand-color-background: #1a73e8;
+    --slds-c-button-brand-color-border: #1a73e8;
+    --slds-c-button-brand-color-background-hover: #155ab6;
+    --slds-c-button-brand-color-border-hover: #155ab6;
+    --slds-c-button-brand-text-color: #fff;
+    margin-right: 12px;
+    --slds-c-button-success-color-background: #28a745;
+    --slds-c-button-success-color-border: #28a745;
+    --slds-c-button-success-color-background-hover: #218838;
+    --slds-c-button-success-color-border-hover: #218838;
+    margin-right: 12px;
+    --slds-c-button-destructive-color-background: #dc3545;
+    --slds-c-button-destructive-color-border: #dc3545;
+    --slds-c-button-destructive-color-background-hover: #c82333;
+    --slds-c-button-destructive-color-border-hover: #c82333;
+    --slds-c-button-destructive-text-color: #fff;
+
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+
+
+/* Improve button appearance */
+lightning-button > button {
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* Specific button variant overrides */
+lightning-button[variant="brand"] > button {
+    background-color: #0070d2;
+    color: white;
+    border: none;
+}
+
+lightning-button[variant="brand"] > button:hover {
+    background-color: #005fb2;
+}
+
+lightning-button[variant="success"] > button {
+    background-color: #2e844a;
+    color: white;
+    border: none;
+}
+
+lightning-button[variant="success"] > button:hover {
+    background-color: #276738;
+}
+
+lightning-button[variant="destructive"] > button {
+    background-color: #ba0517;
+    color: white;
+    border: none;
+}
+
+lightning-button[variant="destructive"] > button:hover {
+    background-color: #a00315;
+}
+
+/* Modal styling */
+.slds-modal__header {
+    background-color: #f4f6f9;
+    border-bottom: 1px solid #d8dde6;
+}
+
+.slds-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Contact form layout */
+.slds-modal__content lightning-record-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Read-only label */
+.slds-text-body_regular {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* Accordion section padding */
+lightning-accordion-section {
+    padding: 0.5rem 0;
+}
+
+lightning-accordion-section p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+/* Nested contact component spacing */
+c-contact-accordion {
+    margin-top: 0.75rem;
+    padding-left: 1rem;
+    border-left: 2px solid #e0e5ee;
+    margin-bottom: 1rem; /* add this for more space */
+
+}
+
+/* Soft modal backdrop blur */
+.slds-backdrop_open {
+    backdrop-filter: blur(3px);
+}

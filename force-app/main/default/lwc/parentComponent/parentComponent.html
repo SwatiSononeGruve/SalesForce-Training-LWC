@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Accounts">
+        <div class="slds-m-bottom_small">
+             <lightning-button label="New Account" onclick={handleNewAccount}></lightning-button>
+        </div>
+
+        <lightning-accordion active-section-name={activeAccountId} onsectiontoggle={handleAccountToggle}> 
+            <template for:each={accounts} for:item="account">
+                <lightning-accordion-section name={account.Id} key={account.Id} label={account.Name}>
+                     <div class="account-details">
+                        <p><strong>Name:</strong> {acc.Name}</p>
+                        <p><strong>Phone:</strong> {acc.Phone}</p>
+                        <p><strong>Industry:</strong> {acc.Industry}</p>
+                        <p><strong>City:</strong> {acc.BillingCity}</p>
+
+                        <lightning-button label="Edit" variant="brand" onclick={editAccount} data-id={acc.Id}></lightning-button>
+                        <lightning-button label="Delete" variant="destructive" onclick={deleteAccount} data-id={acc.Id}></lightning-button>
+                    </div>
+                    <!--<c-account-accordion-item account={account}></c-account-accordion-item>-->
+                     </lightning-accordion-section>
+            </template>
+        </lightning-accordion>
+    </lightning-card>
+</template>
